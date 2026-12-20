@@ -14,38 +14,18 @@ function solve(input) {
   for (const num of integerList) {
     if (valueCounts[num] === undefined) {
       //{57 : 0 , 42 : 1}
-        valueCounts[num] = 0;
+      valueCounts[num] = 0;
     }
     valueCounts[num]++;
   }
-
-  let topNum1 = 0;
-  let topNum2 = 0;
-  let topNum3 = 0;
   const listOfValueCounts = Object.entries(valueCounts);
-  for (let i = 0; i < 3; i++) {
-    let highestCountForRound = 0;
-    let indexOfhighestCount = 0;
-
-    for (let j = 0; j < listOfValueCounts.length; j++) {
-      if (listOfValueCounts[j][1] > highestCountForRound) {
-        highestCountForRound = listOfValueCounts[j][1];
-        indexOfhighestCount = j;
-      }
-    }
-    const winningNum = listOfValueCounts[indexOfhighestCount][0];
-    listOfValueCounts.splice(indexOfhighestCount, 1);
-    if (i === 0) {
-      topNum1 = winningNum;
-    }
-    if (i === 1) {
-      topNum2 = winningNum;
-    }
-    if (i === 2) {
-      topNum3 = winningNum;
-    }
-  }
-  return topNum1 * topNum2 * topNum3;
+  const sortedList = listOfValueCounts.sort((a, b) => {
+    return b[1] - a[1];
+  });
+  const listOfKeys = sortedList.map((el) => {
+    return el[0]
+  })
+  return listOfKeys[0] * listOfKeys[1] * listOfKeys[2]
 }
 
 console.log(solve(input));
