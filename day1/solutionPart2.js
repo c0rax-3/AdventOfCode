@@ -13,46 +13,19 @@ function solve(input) {
   const valueCounts = {};
   for (const num of integerList) {
     if (valueCounts[num] === undefined) {
-      valueCounts[num] = [num, 0];
+      //{57 : 0 , 42 : 1}
+      valueCounts[num] = 0;
     }
-    valueCounts[num][1]++;
+    valueCounts[num]++;
   }
-  let lowestCount1 = 0;
-  let lowestCount2 = 0;
-  let lowestCount3 = 0;
-  let topNum1 = 0;
-  let topNum2 = 0;
-  let topNum3 = 0;
-  const listOfValueCounts = [];
-  for (const count in valueCounts) {
-    listOfValueCounts.push(valueCounts[count]);
-  }
-  for (let i = 0; i < 3; i++) {
-    let lowestCountForRound = listOfValueCounts[0][1];
-    let indexOfLowestCount = 0;
-
-    for (let j = 1; j < listOfValueCounts.length; j++) {
-      if (listOfValueCounts[j][1] < lowestCountForRound) {
-        lowestCountForRound = listOfValueCounts[j][1];
-        indexOfLowestCount = j;
-      }
-    }
-    const winningNum = listOfValueCounts[indexOfLowestCount][0];
-    listOfValueCounts.splice(indexOfLowestCount, 1);
-    if (i === 0) {
-      lowestCount1 = lowestCountForRound;
-      topNum1 = winningNum;
-    }
-    if (i === 1) {
-      lowestCount1 = lowestCountForRound;
-      topNum2 = winningNum;
-    }
-    if (i === 2) {
-      lowestCount1 = lowestCountForRound;
-      topNum3 = winningNum;
-    }
-  }
-  return topNum1 * topNum2 * topNum3;
+  const listOfValueCounts = Object.entries(valueCounts);
+  const sortedList = listOfValueCounts.sort((a, b) => {
+    return a[1] - b[1];
+  });
+  const listOfKeys = sortedList.map((el) => {
+    return el[0]
+  })
+  return listOfKeys[0] * listOfKeys[1] * listOfKeys[2]
 }
 
 console.log(solve(input));
