@@ -13,20 +13,16 @@ function solve(input) {
   const valueCounts = {};
   for (const num of integerList) {
     if (valueCounts[num] === undefined) {
-      valueCounts[num] = [num, 0];
+      //{57 : 0 , 42 : 1}
+        valueCounts[num] = 0;
     }
-    valueCounts[num][1]++;
+    valueCounts[num]++;
   }
-  let highestCount1 = 0;
-  let highestCount2 = 0;
-  let highestCount3 = 0;
+
   let topNum1 = 0;
   let topNum2 = 0;
   let topNum3 = 0;
-  const listOfValueCounts = [];
-  for (const count in valueCounts) {
-    listOfValueCounts.push(valueCounts[count]);
-  }
+  const listOfValueCounts = Object.entries(valueCounts);
   for (let i = 0; i < 3; i++) {
     let highestCountForRound = 0;
     let indexOfhighestCount = 0;
@@ -40,15 +36,12 @@ function solve(input) {
     const winningNum = listOfValueCounts[indexOfhighestCount][0];
     listOfValueCounts.splice(indexOfhighestCount, 1);
     if (i === 0) {
-      highestCount1 = highestCountForRound;
       topNum1 = winningNum;
     }
     if (i === 1) {
-      highestCount2 = highestCountForRound;
       topNum2 = winningNum;
     }
     if (i === 2) {
-      highestCount3 = highestCountForRound;
       topNum3 = winningNum;
     }
   }
